@@ -61,7 +61,7 @@ html:not(.routed) .pg[data-p=home]{display:block}
 .open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .hero .hi{color:var(--blue);font-weight:600}
-.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;max-width:460px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px;max-width:460px}
 .hstats div{background:var(--lb);border-radius:6px;padding:12px 10px;text-align:center}
 .hstats b{display:block;font:400 clamp(22px,2.4vw,28px)/1 "Inter Tight",sans-serif}
 .hstats span{display:block;font-size:12px;font-weight:600;margin-top:4px}
@@ -72,7 +72,8 @@ html:not(.routed) .pg[data-p=home]{display:block}
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .reel{aspect-ratio:9/16;border-radius:6px;background:var(--tile);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-decoration:none}
 .reels .col:nth-child(2){margin-top:40px}
-.reels .col .btn{margin-top:14px;width:100%;justify-content:center}
+@keyframes nudge{0%,80%,100%{transform:translateY(0)}86%{transform:translateY(-6px)}92%{transform:translateY(0)}96%{transform:translateY(-3px)}}
+.reels .col .btn{animation:nudge 3.2s ease-in-out 1.2s infinite;margin-top:14px;width:100%;justify-content:center}
 .reel.ph{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;padding:0}
 .reel .num{font:300 clamp(44px,6vw,72px)/1 "Inter Tight",sans-serif;color:var(--blue)}
 .reel span{font-size:14px;color:var(--mute);margin-top:6px}
@@ -88,7 +89,7 @@ html:not(.routed) .pg[data-p=home]{display:block}
 <h1><span>Scroll-stopping content.</span><span>Audience-growing ideas.</span><em>Real connections.</em></h1>
 <p><b class="hi">Eyup, I'm Liam!</b> A Yorkshire-based Social Media Executive and Content Creator, passionate about all things content. I love building communities, growing engagement and creating content that makes people stop, watch and share.</p>
 <p class="fun">I'm a BIG film fan! When I'm not creating content, you'll probably find me at the cinema, logging my latest watch on <a href="https://letterboxd.com/liamharrand/" target="_blank" rel="noopener">Letterboxd</a> or gaming and livestreaming over on <a class="tw" href="https://www.twitch.tv/liamharrand" target="_blank" rel="noopener">Twitch</a>.</p>
-<div class="hstats"><div><b>8M+</b><span>Video views</span></div><div><b>20k</b><span>Followers</span></div><div><b>£75k+</b><span>Raised organically</span></div></div>
+<div class="hstats"><div><b class="roll" data-to="8000000" data-fmt="m">8M+</b><span>Video views</span></div><div><b class="roll" data-to="20000" data-fmt="k0">20k</b><span>Followers</span></div><div><b class="roll" data-to="75000" data-fmt="gbpk">£75k+</b><span>Raised organically</span></div></div>
 
 </div>
 <div class="reels">
@@ -443,10 +444,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:
 }
 
 {
-const rf=(n,f)=>f==='k'?Math.round(n/1e3)+'k+':f==='m'?(n>=1e6?(n/1e6).toFixed(n>=7.95e6?0:1).replace(/\.0$/,'')+'M+':Math.round(n/1e3)+'k'):'£'+Math.round(n).toLocaleString('en-GB');
+const rf=(n,f)=>f==='k0'?Math.round(n/1e3)+'k':f==='gbpk'?'£'+Math.round(n/1e3)+'k+':f==='k'?Math.round(n/1e3)+'k+':f==='m'?(n>=1e6?(n/1e6).toFixed(n>=7.95e6?0:1).replace(/\.0$/,'')+'M+':Math.round(n/1e3)+'k'):'£'+Math.round(n).toLocaleString('en-GB');
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const roll=()=>document.querySelectorAll('.roll').forEach(el=>{const to=+el.dataset.to,f=el.dataset.fmt;if(red){el.textContent=rf(to,f);return}const t0=performance.now(),d=1600;const st=t=>{const p=Math.min(1,(t-t0)/d),e=1-(1-p)**3;el.textContent=p<1?rf(to*e,f).replace('+',''):rf(to,f);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
-const mbl=document.querySelector('.mbl');const chk=()=>{const k=location.hash.slice(1);if(['work'].includes(k)){roll();if(mbl){mbl.classList.remove('in');void mbl.offsetWidth;mbl.classList.add('in')}}};
+const mbl=document.querySelector('.mbl');const chk=()=>{const k=location.hash.slice(1);if(['','home'].includes(k)||!['work','about','contact','results','fundraising','videos','highlights','skills','side'].includes(k))roll();if(['work'].includes(k)){roll();if(mbl){mbl.classList.remove('in');void mbl.offsetWidth;mbl.classList.add('in')}}};
 addEventListener('hashchange',chk);chk();
 }
 </script>
