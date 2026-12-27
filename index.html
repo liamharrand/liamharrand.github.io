@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liam Harrand portfolio</title>
+<meta name="claude:search" content="A minimal white multi-page portfolio for a charity content creator and social media manager. Visitors see headline results, vertical video tiles of top short-form videos with view counts, a stat tracker with platform and year toggles, fundraising results, a side-project vlog channel, skills, experience and contact details. White background, light grey tiles, thin type and a light blue accent, like a creator media kit or video editor's showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--tile:#f4f4f4;--tile2:#ececec;--ink:#111111;--mute:#666666;--line:#e3e3e3;--blue:#3a9be0;--lb:#bfe3ff;--fb:#3a9be0;--ig:#a0a0a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:18px;font-weight:500}
+em{font-style:italic;color:var(--blue)}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.lede{color:var(--mute);max-width:60ch;margin:10px 0 0}
+.note{color:var(--mute);font-size:13px;margin-top:16px}
+.tiles{display:grid;gap:12px;margin-top:28px}
+.t{background:var(--tile);border-radius:6px;padding:24px 20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:500;font-size:15px;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid #cfcfcf}
+.btn.p{background:var(--lb);color:#111;border-color:var(--lb)}
+.btn:focus-visible,.seg button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:6px max(5vw,16px);max-width:calc(1100px + 10vw)}
+nav .nm{font:500 17px "Inter Tight",sans-serif;margin-right:auto;text-decoration:none;flex:none;padding:10px 0}
+nav .links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;padding:12px 0}
+nav .links a:hover,nav .links a[aria-current=page]{color:var(--ink)}
+nav .links a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.pg{display:none}.pg.on{display:block}
+html:not(.routed) .pg[data-p=home]{display:block}
+.next{display:flex;justify-content:flex-end;margin-top:48px}
+.next a{font-size:15px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+@media(max-width:640px){nav .wrap{flex-wrap:wrap;gap:0 16px}nav .nm{width:100%}}
+</style>
+<nav><div class="wrap"><a class="nm" href="#home">Liam Harrand</a><div class="links"><a href="#work" data-n="work">Work</a><a href="#about" data-n="about">Experience</a><a href="#contact" data-n="contact">Contact</a></div></div></nav>
+
+<style>
+.hero{padding-top:clamp(32px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
+.hero .loc{color:var(--ink)}
+.hero h1{font-size:clamp(26px,3.8vw,46px);font-weight:300}
+.hero h1 span,.hero h1 em{display:block;white-space:nowrap}
+.hero p{color:var(--mute);font-size:17px;max-width:46ch;margin:20px 0 0}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px!important;color:var(--ink)!important;margin-top:22px!important}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .hi{color:var(--blue);font-weight:600}
+.hero .fun{font-size:15px!important;margin-top:14px!important}
+.hero .fun a{color:var(--ink)}
+.hero .ct{font-size:14px;margin-top:12px;color:var(--mute);line-height:1.9}
+.ct a{color:var(--ink)}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.reel{aspect-ratio:9/16;border-radius:6px;background:var(--tile);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-decoration:none}
+.reels .col:nth-child(2){margin-top:40px}
+.reels .col .btn{margin-top:14px;width:100%;justify-content:center}
+.reel.ph{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;padding:0}
+.reel .num{font:300 clamp(44px,6vw,72px)/1 "Inter Tight",sans-serif;color:var(--blue)}
+.reel span{font-size:14px;color:var(--mute);margin-top:6px}
+.reel .pl{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.reel .pl::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid #111;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.reel small{position:absolute;top:14px;left:14px;font-size:12px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reels{max-width:420px}}
+</style>
+<div class="pg" data-p="home">
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1><span>Scroll-stopping content.</span><span>Audience-growing ideas.</span><em>Real connections.</em></h1>
+<p><b class="hi">Eyup, I'm Liam!</b> A Yorkshire-based Social Media Executive and Content Creator, passionate about all things content. I love building communities, growing engagement and creating content that makes people stop, watch and share.</p>
+<p class="fun">I'm a BIG film fan! When I'm not creating content, you'll probably find me at the cinema, logging my latest watch on <a href="https://letterboxd.com/liamharrand/" target="_blank" rel="noopener">Letterboxd</a> or gaming and livestreaming over on <a class="tw" href="https://www.twitch.tv/liamharrand" target="_blank" rel="noopener">Twitch</a>.</p>
+
+</div>
+<div class="reels">
+<div class="col"><img class="reel ph" src="me-desk.jpg" alt="Liam at his streaming desk with headphones and a microphone"><a class="btn p" href="#work">See my work →</a></div>
+<div class="col"><img class="reel ph" src="me-garden.jpg" alt="Liam smiling in a sunny garden"><p class="ct"><span class="loc">📍 Yorkshire, UK</span><br>Email: <a href="mailto:liamharrand@gmail.com">liamharrand@gmail.com</a><br>Connect: <a href="https://www.linkedin.com/in/liamharrand/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+</div>
+</div>
+</header>
+
+<style>
+.yr{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gr .t{padding:22px 20px}
+.gr span{display:block;font-size:13px;color:var(--mute)}
+.gr strong{display:block;font:300 clamp(24px,2.8vw,34px)/1.1 "Inter Tight",sans-serif;margin-top:8px}
+.gr small{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+.yr .t{text-align:center;padding:28px 16px;background:var(--lb)}
+.yr strong{display:block;font:300 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif}
+.yr span{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-top:10px}
+.hl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subh{font-size:20px;margin-top:44px}
+.hl .t{padding:18px 20px;font-size:14px;color:var(--mute);line-height:1.5}
+.hic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--lb);color:#1d6fb8;margin-bottom:10px}
+.hl b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:15px}
+@media(max-width:820px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.hl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>At a glance</h2>
+<div class="tiles yr">
+<div class="t"><strong>8M+</strong><span>Video views</span></div>
+<div class="t"><strong>20k</strong><span>Followers across 3 platforms</span></div>
+<div class="t"><strong>£75k+</strong><span>Raised organically</span></div>
+</div>
+</div>
+</section>
+</div>
+
+
+<style>
+#work{padding-top:clamp(24px,3.5vw,44px)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:var(--tile);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.jump a:hover{background:var(--lb)}
+.big2s{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}
+.big2s .t{background:var(--lb);text-align:center;padding:22px 16px}
+.big2s strong{display:block;font:300 clamp(30px,3.8vw,48px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.big2s span{display:block;font-size:14px;font-weight:600;margin-top:8px}
+.big2s small{display:block;font-size:13px;color:#3d4a55;margin-top:4px}
+@media(max-width:640px){.big2s{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.seg button{font:500 14px Inter,sans-serif;border:0;background:var(--tile);color:var(--ink);padding:8px 16px;min-height:40px;border-radius:99px;cursor:pointer}
+.seg button:hover{background:var(--lb)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.card .reel{margin-bottom:8px;aspect-ratio:4/5}
+.card .num{font-size:clamp(30px,3.4vw,42px)}
+.card .reel .pl{top:10px;left:auto;right:10px;width:34px;height:34px;margin:0}
+.card .reel .pl::after{left:13px;top:10px;border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+.card .reel small{background:var(--bg);padding:3px 8px;border-radius:99px;color:var(--ink)}
+.card h3{margin-top:4px}
+.card:hover .reel{background:var(--tile2)}
+.card h3{font-size:16px}
+.card p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+.card .met{display:flex;flex-wrap:nowrap;gap:6px 9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.card .met span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;margin:0;color:var(--ink)}
+.card .met svg{color:var(--blue);width:12px;height:12px}
+@media(max-width:900px){.card .met{flex-wrap:wrap}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mb{margin:0 0 36px;padding:16px 20px!important;display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;background:var(--lb)}
+.mb p{margin:4px 0 0;color:#333;font-size:14px}
+.mbk{display:block;font-size:13px;color:#333;margin-bottom:4px}
+.mb h3{font-size:22px}
+.mbl{display:flex;gap:8px;flex-wrap:wrap}
+.mbl a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;background:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.mbl a:hover{background:var(--tile)}
+@keyframes rollin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mbl.in a{animation:rollin .5s cubic-bezier(.2,.7,.2,1) both}
+.mbl.in a:nth-child(2){animation-delay:.08s}.mbl.in a:nth-child(3){animation-delay:.16s}.mbl.in a:nth-child(4){animation-delay:.24s}.mbl.in a:nth-child(5){animation-delay:.32s}.mbl.in a:nth-child(6){animation-delay:.4s}
+
+.drone{margin-top:6px;font-size:14px;color:var(--mute)}
+.drone a{color:var(--ink)}
+</style>
+<section class="band pg" data-p="work" id="work">
+<div class="wrap">
+<div class="jump" role="navigation" aria-label="Work sections"><a href="#videos">Videos</a><a href="#highlights">Highlights</a><a href="#results">Growth &amp; performance</a><a href="#fundraising">Fundraising</a></div>
+<div class="tiles big2s">
+<div class="t"><strong class="roll" data-to="8000000" data-fmt="m">0</strong><span>Organic video views</span><small>Across TikTok, Instagram and Facebook</small></div>
+<div class="t"><strong class="roll" data-to="448146" data-fmt="k">0</strong><span>Likes, comments, shares and saves</span><small>Earned organically, with no ad budget</small></div>
+<div class="t"><strong class="roll" data-to="78086" data-fmt="gbp">£0</strong><span>Raised through organic social media fundraising</span><small>Including Gift Aid</small></div>
+</div>
+<div class="t mb"><div><h3>Mires Beck Nursery</h3><p>Explore my work here →</p></div><div class="mbl"><a href="https://www.facebook.com/miresbecknursery" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"/></svg>Facebook</a><a href="https://www.tiktok.com/@miresbecknursery" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg>TikTok</a><a href="https://www.instagram.com/miresbecknursery/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor"/></svg>Instagram</a><a href="https://linktr.ee/miresbeck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z" fill="currentColor"/></svg>Linktree</a><a href="https://www.miresbeck.co.uk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z" fill="currentColor"/></svg>Website</a></div></div>
+<h2 id="videos">Short-form highlights</h2>
+<p class="lede" style="max-width:none">A selection of my work for Mires Beck Nursery, showcasing how I use organic social media, authentic storytelling and trend-led short-form video to grow audiences, build communities and drive engagement.</p>
+<div class="filters"><div class="seg" id="vf" role="group" aria-label="Filter by platform"><button id="v-all" data-v="all" aria-pressed="true">All</button><button id="v-tt" data-v="TikTok" aria-pressed="false">TikTok</button><button id="v-ig" data-v="Instagram" aria-pressed="false">Instagram</button><button id="v-fb" data-v="Facebook" aria-pressed="false">Facebook</button></div></div>
+<div class="grid" id="cards"></div>
+<h3 class="subh" id="highlights">Highlights</h3>
+<div class="tiles hl" style="margin-top:12px">
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18v12H3zM8 21h8M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>National media coverage</b>Featured across BBC, ITV and Look North.</div>
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>UK Social Media Awards 2026</b>Shortlisted for Best Charity/Not-for-Profit Campaign.</div>
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Reposted by Coldplay</b>Shared with their audience of over 8 million during their Hull concerts.</div>
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>1.3M views in two weeks</b>Across TikTok, Facebook and Instagram.</div>
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-9-9C1.6 7.6 4 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9C20 4.5 22.4 7.6 21 11c-2 4.6-9 9-9 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>£2,350 raised in 24 hours</b>Through a Christmas campaign.</div>
+<div class="t"><span class="hic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Built platforms from scratch</b>Established Mires Beck's TikTok and LinkedIn presence, alongside regularly contributing to its website.</div>
+</div>
+
+</div>
+</section>
+
+
+<style>
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats .t{text-align:center}
+.stats strong{display:block;font:300 clamp(26px,3.4vw,40px)/1 "Inter Tight",sans-serif}
+.stats .t:first-child{background:var(--lb)}
+.stats span{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-top:8px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart{margin-top:12px}
+#g{width:100%;height:280px;display:block;margin-top:12px}
+</style>
+<section class="band pg" data-p="work" id="results">
+<div class="wrap">
+<h2>Social media growth &amp; performance</h2>
+<p class="lede">Pick a platform and a year.</p>
+<div class="filters">
+<div class="seg" id="plat" role="group" aria-label="Platform"><button id="p-all" data-v="all" aria-pressed="true">All</button><button id="p-tt" data-v="tt" aria-pressed="false">TikTok</button><button id="p-fb" data-v="fb" aria-pressed="false">Facebook</button><button id="p-ig" data-v="ig" aria-pressed="false">Instagram</button></div>
+<div class="seg" id="per" role="group" aria-label="Period"><button id="y-all" data-v="all" aria-pressed="true">All</button><button id="y-25" data-v="2025" aria-pressed="false">2025</button><button id="y-26" data-v="2026" aria-pressed="false">2026</button></div>
+</div>
+<div class="tiles stats" id="stats" aria-live="polite">
+<div class="t"><strong data-k="views">0</strong><span>video views</span></div>
+<div class="t"><strong data-k="inter">0</strong><span>likes, comments, shares and saves</span></div>
+<div class="t"><strong data-k="gained">0</strong><span>new followers</span></div>
+<div class="t"><strong data-k="fol">0</strong><span>followers at end of period</span></div>
+</div>
+<p class="note" id="pnote"></p>
+<div class="t chart"><h3>Followers since I started in May 2023</h3>
+<svg id="g" role="img" aria-label="Line chart of followers from May 2023 to December 2026: Facebook from under 100 to 9,824, TikTok from 0 to 7,198, Instagram from about 200 to 2,848"></svg><p class="note" style="margin-top:4px">Dotted lines join my starting point to the first tracked data.</p></div>
+<p class="note">Sources: TikTok analytics and Metricool.</p>
+</div>
+</section>
+
+<style>
+.fund{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr)}
+.fund .tot{background:var(--lb)}
+.fund .lab{display:block;font-size:13px;font-weight:600;color:#333;margin-bottom:8px}
+.fund .tot p{color:#333!important}
+.mini{display:flex;gap:24px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.12)}
+.mini b{display:block;font:400 22px/1.1 "Inter Tight",sans-serif}
+.mini span{font-size:13px;color:#333}
+.fund .big{font:300 clamp(38px,4.4vw,54px)/1 "Inter Tight",sans-serif;color:var(--ink)}
+.fund .t p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.fund .amt{font:300 30px/1 "Inter Tight",sans-serif;margin:10px 0 0}
+.bar{height:6px;border-radius:99px;background:#dcdcdc;margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--blue)}
+.fund a{display:inline-block;font-size:14px;margin-top:12px;padding:6px 0}
+@media(max-width:860px){.fund{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pg" data-p="work" id="fundraising">
+<div class="wrap">
+<h2>Fundraising through organic reach. <em>No paid ads.</em></h2>
+<p class="lede" style="max-width:none">£75k+ raised through organic social media campaigns I planned and managed, turning content into real fundraising results without paid advertising.</p>
+<div class="tiles fund">
+<div class="t tot"><span class="lab">Total organic fundraising</span><div class="big">£75,000+</div><p>Raised through social media. No paid advertising.</p><div class="mini"><div><b>£3,086</b><span>Christmas Fund</span></div><div><b>£35,948</b><span>30 for 30</span></div></div></div>
+<div class="t"><h3>Christmas Fund | December 2026</h3><div class="amt">£3,086.95 raised</div><p>188 donations, with over £2,350 raised in the first 24 hours.</p><a href="https://www.justgiving.com/page/miresbeckchristmas" target="_blank" rel="noopener">View campaign →</a></div>
+<div class="t"><h3>30 for 30 | 30th Anniversary</h3><div class="amt">£35,948.59 raised</div><div class="bar" role="img" aria-label="117% of target"><i></i></div><p>117% of the £30,000 target, with match funding.</p><a href="https://www.justgiving.com/campaign/miresbeck" target="_blank" rel="noopener">View campaign →</a></div>
+</div>
+</div>
+</section>
+
+
+<style>
+.ab{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.cvh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cvh .btns{margin:0}
+.job+.job{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.job span{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.job p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.65}
+.side2 h3{margin-bottom:10px}
+.side2 .blk+.blk{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.ed{background:var(--lb);border-radius:6px;padding:12px 14px}
+.ed+.ed{margin-top:10px}
+.ed span{color:#333!important}
+.ed b{display:block;font-weight:500;font-size:15px}
+.ed span{color:var(--mute);font-size:14px}
+.grp+.grp{margin-top:14px}
+.grp small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a.chip{background:var(--lb);border-radius:4px;padding:5px 11px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none}
+.chips a.chip:hover{background:#a9d8fb}
+.chips span{background:var(--lb);border-radius:4px;padding:5px 11px;font-size:13px;font-weight:500;color:var(--ink)}
+.side2 p{margin:0;color:var(--mute);font-size:14px}
+.side2 a.dl{display:block;font-size:14px;margin-top:8px;color:var(--ink)}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pg" data-p="about" id="about">
+<div class="wrap">
+<div class="cvh"><h2>Experience</h2><div class="btns"><a class="btn p" href="Liam_Harrand_CV.pdf" target="_blank" rel="noopener">Download my CV →</a><a class="btn" href="Liam_Harrand_Cover_Letter.pdf" target="_blank" rel="noopener">Read my cover letter →</a></div></div>
+<div class="tiles ab">
+<div class="t">
+<div class="job"><h3>Social Media Executive and Content Creator</h3><span>Mires Beck Nursery, Hull · May 2023 – present</span>
+<p>I built the charity's social media from the ground up and lead its organic strategy and content across TikTok, Facebook, Instagram and LinkedIn.</p>
+<p>As the sole content creator, I run the whole process: ideas and campaign planning, filming, editing, publishing, community engagement and performance reporting.</p>
+<p>My focus is organic growth, authentic storytelling and trend-led content. I spot opportunities around cultural moments, test new formats and turn ideas into content that grabs attention, drives engagement and grows audiences.</p>
+<p>This approach has generated millions of organic views, helped grow the charity's online following to nearly 20,000 and brought its work to much wider audiences. Content has been featured by BBC, ITV and Look North, while one campaign was shared by Coldplay with their audience of over 8 million.</p>
+<p>I also develop and deliver fundraising campaigns through social media, helping raise over £75,000 without paid advertising. One campaign was shortlisted for Best Charity/Not-for-Profit Campaign at the 2026 UK Social Media Awards.</p>
+<p>Alongside social media, I contribute to website updates and wider digital content, using tools including Premiere Pro, Photoshop, Canva and CapCut to produce content across different platforms.</p></div>
+<div class="job"><h3>Assistant Store Manager</h3><span>size? · 2019 – 2023</span>
+<p>Managed a team of 12, overseeing store operations, team performance and KPIs. I also created content for the store's Instagram (7,000+ followers), and my work was regularly featured on the brand's main channels, reaching an audience of over one million.</p></div>
+<div class="job"><h3>Earlier experience</h3><span>Sunglass Hut · Ralph Lauren · Tesco · Skateboarding Coach at Camp French Woods, New York</span></div>
+</div>
+<div class="t side2">
+<div class="blk"><h3>Education</h3>
+<div class="ed"><b>Level 3 Content Creator Apprenticeship</b><span>Distinction · October 2024</span></div>
+<div class="ed"><b>Level 3 Extended Diploma in Music</b><span>York College · 2010 – 2013</span></div></div>
+<div class="blk"><h3>Skills and tools</h3>
+<div class="grp"><small>Core skills</small><div class="chips"><span>Organic reach &amp; audience growth</span><span>Short-form video</span><span>Trends &amp; reactive content</span><span>Content strategy</span><span>Content planning</span><span>Copywriting</span><span>Community management</span><span>Campaigns &amp; fundraising</span><span>Analytics &amp; reporting</span></div></div>
+<div class="grp"><small>Video &amp; creative</small><div class="chips"><span>Premiere Pro</span><span>Photoshop</span><span>Adobe Creative Suite</span><span>Canva</span><span>CapCut</span></div></div>
+<div class="grp"><small>Social media &amp; analytics</small><div class="chips"><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>LinkedIn</span><span>Meta Business Suite</span><span>TikTok Studio</span><span>Metricool</span></div></div>
+<div class="grp"><small>Content &amp; digital</small><div class="chips"><span>Photography</span><span>Videography</span><span>Livestreaming</span><span>Drone footage</span><span>WordPress</span></div></div>
+<div class="grp"><small>AI &amp; other tools</small><div class="chips"><span>ChatGPT</span><span>Claude</span><span>JustGiving</span></div></div>
+<div class="grp"><small>Beyond the camera</small><p style="margin:0 0 6px;font-size:13px">Drone photography and videography, including:</p><div class="chips"><a class="chip" href="https://www.facebook.com/reel/1612070896964552" target="_blank" rel="noopener">Content 1 →</a><a class="chip" href="https://www.instagram.com/reel/Db3Asc5IdkC/" target="_blank" rel="noopener">Content 2 →</a></div></div>
+<div class="grp"><small>Outside of work</small><div class="chips"><span>Film</span><span>Gaming</span><span>Fashion</span></div></div></div>
+
+</div>
+</div>
+</div>
+</section>
+<style>
+#side .wrap{background:#f7fbff;border:1px solid var(--lb);border-radius:8px;padding:28px 24px}
+#side .t{background:#fff}
+#side h3{font-size:18px}
+.lav{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.lav p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.lav .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.lav .nums div{background:var(--lb);border-radius:6px;padding:14px 6px}
+.lav .nums b{display:block;font:300 clamp(24px,2.6vw,32px)/1 "Inter Tight",sans-serif}
+.lav .nums span{font-size:13px;font-weight:600}
+.lav small{display:block;font-size:12px;color:var(--mute);margin-top:8px;text-align:center}
+#side a.l{display:inline-block;font-size:14px;margin:12px 18px 0 0;padding:6px 0;color:var(--ink)}
+.lbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lbtn a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--lb);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.lbtn a:hover{background:#a9d8fb}
+.oth h3{font-size:16px;margin:24px 0 10px}
+.psoc{display:flex;gap:10px;flex-wrap:wrap}
+.psoc a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);border:1px solid var(--lb)}
+.psoc a:hover{background:var(--lb)}
+.own{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.own .t{text-decoration:none;display:block;padding:18px}
+.own .t:hover{background:var(--lb)}
+.own b{font-weight:500}
+.own span{display:block;font-size:13px;color:var(--mute)}
+.own i{display:block;font-style:normal;font-size:14px;margin-top:10px;color:var(--ink)}
+.own span{margin-top:4px}
+@media(max-width:760px){.lav{grid-template-columns:minmax(0,1fr)}.own{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pg" data-p="about" id="side" style="padding-top:0">
+<div class="wrap">
+<h2 style="font-size:clamp(22px,2.4vw,28px)">Beyond work</h2>
+<p class="lede">Creating, experimenting and sharing content outside my day-to-day role.</p>
+<div class="t lav" style="margin-top:20px">
+<div><h3>Liam &amp; Alice Vlogs</h3><p>A travel TikTok account I run with my partner, creating trend-led, vibe-focused videos from our trips to Walt Disney World. We experiment with trending sounds, editing styles and formats, and our content has reached hundreds of thousands of views organically.</p>
+<div class="lbtn"><a href="https://www.tiktok.com/@liamandalicevlogs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg>Visit the channel</a><a href="https://www.tiktok.com/@liamandalicevlogs/video/7668060540207451424" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch our top video</a></div></div>
+<div><div class="nums"><div><b>279K</b><span>Views</span></div><div><b>30K</b><span>Likes</span></div><div><b>13.8K</b><span>Shares</span></div></div><small>Views in the first five weeks · TikTok analytics</small></div>
+</div>
+<div class="oth"><h3>More of my content</h3><div class="psoc"><a href="https://www.tiktok.com/@liamharrand" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/liamharrand/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor"/></svg></a><a href="https://www.twitch.tv/liamharrand" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" fill="currentColor"/></svg></a><a href="https://www.youtube.com/c/LiamHarrand" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/></svg></a></div></div>
+</div>
+</section>
+
+
+<style>
+#contact h2{font-size:clamp(28px,3.6vw,40px);font-weight:300}
+#contact p{color:var(--mute);max-width:52ch;margin:14px 0 0}
+#contact .btns{margin-top:24px}
+#contact .em{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+#contact .em a{color:var(--ink)}
+#contact .soc{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}
+#contact .soc{gap:10px!important}
+#contact .soc a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--tile);color:var(--ink)}
+#contact .soc a:hover{background:var(--lb)}
+#contact .pnote{font-size:13px;margin-top:14px}
+footer{padding:24px max(5vw,16px) 40px;color:#888;font-size:12px;text-align:center;border-top:1px solid var(--line)}
+.fnav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;margin-bottom:12px}
+.fnav a{color:var(--mute);font-size:13px;text-decoration:none;padding:8px 0}
+.fnav a:hover{color:var(--ink)}
+</style>
+<section class="band pg" data-p="contact" id="contact">
+<div class="wrap">
+<h2>Let's <em>connect</em></h2>
+<p>Having managed social media largely independently for over three years, I'm now looking for a new role where I can make an impact, collaborate with others and keep growing and learning in social media, content and community management. I'd love to hear from you.</p>
+<div class="btns"><a class="btn p" href="mailto:liamharrand@gmail.com">Email me →</a><a class="btn" href="Liam_Harrand_CV.pdf" target="_blank" rel="noopener">Download my CV</a></div>
+<span class="em">Email: <a href="mailto:liamharrand@gmail.com">liamharrand@gmail.com</a></span>
+<span class="em">LinkedIn: <a href="https://www.linkedin.com/in/liamharrand/" target="_blank" rel="noopener">liamharrand</a></span>
+<div class="soc"><a href="https://www.linkedin.com/in/liamharrand/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@liamharrand" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/liamharrand/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor"/></svg></a><a href="https://www.youtube.com/c/LiamHarrand" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/></svg></a><a href="https://www.twitch.tv/liamharrand" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" fill="currentColor"/></svg></a><a href="https://pillar.io/liamharrand" target="_blank" rel="noopener" aria-label="Pillar" title="Pillar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2.1 2.1a1 1 0 0 1-1.4-1.4l2.1-2.1a1 1 0 0 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2.1-2.1a1 1 0 0 1 1.4 1.4l-2.1 2.1a1 1 0 0 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z" fill="currentColor"/></svg></a></div>
+<p class="pnote">*These are my personal social media accounts and don't reflect the professional work shown on this website.</p>
+</div>
+</section>
+<footer><div class="fnav" role="navigation" aria-label="Pages"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">Experience</a><a href="#contact">Contact</a></div>Charity content made for Mires Beck Nursery. Figures from TikTok analytics, Metricool and JustGiving.</footer>
+
+<script>
+{
+const N=null;
+const D={
+ tt:{all:{views:2238483,inter:191717,gained:3721,fol:7198},2025:{views:N,inter:N,gained:N,fol:3477},2026:{views:2238483,inter:191717,gained:3721,fol:7198}},
+ fb:{all:{views:2023751,inter:144444,gained:6254,fol:9824},2025:{views:148320,inter:33597,gained:334,fol:3904},2026:{views:1875431,inter:110847,gained:5920,fol:9824}},
+ ig:{all:{views:1086258,inter:79695,gained:1341,fol:2848},2025:{views:28602,inter:2400,gained:56,fol:1563},2026:{views:1057656,inter:77295,gained:1285,fol:2848}}
+};
+const NOTES={all:'TikTok figures cover a 12-month period. Facebook and Instagram figures start in May 2025.',2025:'2025 covers 28 May to 31 December. TikTok activity for 2025 isn\u2019t included, only its follower count.',2026:'TikTok figures cover a 12-month period.'};
+const months=['May 25','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec 26'];
+const FB=[3571,3624,3661,3756,3798,3819,3854,3904,3984,6498,7278,7497,7535,7677,7872,8052,8135,8310,9249,9824];
+const IG=[1508,1527,1533,1550,1548,1555,1564,1563,1575,1593,1616,1640,1639,1665,1670,1673,1697,1765,2632,2848];
+const TT=[N,N,N,N,N,N,N,3477,3491,3824,3877,3898,3925,4121,4312,4333,4818,5449,6985,7198];
+const V=[{"ps": "TikTok,Instagram", "t": "Pumpkin!!!", "p": "TikTok", "v": "1.23M", "m": [36541, 253, 63093, 866], "w": "Service users take on a trending sound. Made to be shared, and it was.", "u": "https://www.tiktok.com/@miresbecknursery/video/7702414252463738134", "x": "TikTok + Instagram"}, {"ps": "TikTok", "t": "World Down Syndrome Day", "p": "TikTok", "v": "732k", "m": [29200, 1077, null, 2013], "w": "Simple, people-first content that reached far beyond our followers.", "u": "https://www.tiktok.com/@miresbecknursery/video/7484183981840190742", "x": "TikTok · 2025"}, {"ps": "TikTok,Instagram,Facebook", "t": "Santa is coming", "p": "TikTok", "v": "644k", "m": [45188, 2087, 5371, null], "w": "Part 1 landed, so I turned it into a three-part series while interest was high.", "u": "https://www.tiktok.com/@miresbecknursery/video/7711389143778987296", "x": "3 parts · 3 platforms"}, {"ps": "Facebook,Instagram", "t": "Christmas fancy dress", "p": "Facebook", "v": "472k", "m": [5857, 53, 15602, 318], "w": "Team pride and a big reveal, posted across Facebook and Instagram.", "u": "https://www.facebook.com/reel/1888514325508564/", "x": "Facebook + Instagram"}, {"ps": "TikTok", "t": "September plant sale", "p": "TikTok", "v": "427k", "m": [9323, 240, 25334, null], "w": "A sale promoted without feeling like an advert.", "u": "https://www.tiktok.com/@miresbecknursery/video/7681679154349198614", "x": "TikTok"}, {"ps": "TikTok,Facebook,Instagram", "t": "Valentine’s Day", "p": "TikTok", "v": "416k", "m": [9222, 247, 9495, null], "w": "A small, warm moment from the team, posted on the day.", "u": "https://www.tiktok.com/@miresbecknursery/video/7606646254134627586", "x": "3 platforms"}, {"ps": "TikTok", "t": "Coldplay in Hull", "p": "TikTok", "v": "156k", "m": [17500, null, null, null], "w": "Service users welcome the band to Hull. Coldplay commented and reposted it.", "u": "https://www.tiktok.com/@miresbecknursery/video/7538442016263392534", "x": "TikTok · reposted by Coldplay"}, {"ps": "TikTok", "t": "Drought-tolerant plants", "p": "TikTok", "v": "146k", "m": [2468, 175, 4202, null], "w": "Timely plant advice during the heatwave.", "u": "https://www.tiktok.com/@miresbecknursery/video/7667550025332886816", "x": "TikTok"}, {"ps": "Facebook", "t": "We’re reopening", "p": "Facebook", "v": "110k", "m": [5054, null, null, null], "w": "A routine notice, fronted by the people the nursery supports.", "u": "https://www.facebook.com/reel/2292547917821844/", "x": "Facebook"}, {"ps": "Instagram", "t": "Football trend, 2023", "p": "Instagram", "v": "2M", "m": [null, null, null, null], "w": "An early video from 2023, riding a viral football trend.", "u": "https://www.instagram.com/reel/C9U6n09CMh6/", "x": "Instagram · 2023"}];
+const cards=document.getElementById('cards');
+const IC={"l": "M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z", "c": "M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z", "s": "M14 4l7 7-7 7v-4c-5 0-8 1.5-10 5 .5-5 3-10 10-11V4z", "sv": "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"},LB=['likes','comments','shares','saves'],K=['l','c','s','sv'];
+const k=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e5?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const met=m=>m.map((n,i)=>n==null?'':`<span title="${n.toLocaleString('en-GB')} ${LB[i]}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="${IC[K[i]]}" fill="currentColor"/></svg>${k(n)}<i class="sr"> ${LB[i]}</i></span>`).join('');
+const show=f=>{cards.innerHTML=V.filter(v=>f==='all'||v.ps.split(',').includes(f)).map(v=>`<a class="card" href="${v.u}" target="_blank" rel="noopener"><div class="reel"><small>${v.x}</small><i class="pl"></i><b class="num">${v.v}</b><span>views</span><div class="met">${met(v.m)}</div></div><h3>${v.t}</h3><p>${v.w}</p></a>`).join('')};
+show('all');
+
+const fmt=n=>n==null?'\u2014':n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n.toLocaleString('en-GB');
+let plat='all',per='all';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const get=()=>{const s=p=>D[p][per];return plat==='all'?Object.fromEntries(Object.keys(D.fb.all).map(k=>[k,['tt','fb','ig'].reduce((a,p)=>a+(s(p)[k]??0),0)])):s(plat)};
+const run=()=>{const d=get();document.getElementById('pnote').textContent=plat==='fb'||plat==='ig'?(per==='2026'?'':'Facebook and Instagram figures start on 28 May 2025.'):NOTES[per];
+ document.querySelectorAll('#stats strong').forEach(el=>{const to=d[el.dataset.k],from=+el.dataset.n||0;if(to==null||reduce){el.textContent=fmt(to);el.dataset.n=to??0;return}el.dataset.n=to;const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900),e=1-(1-p)**3;el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+const seg=(id,set)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v)});
+seg('plat',v=>{plat=v;run()});seg('per',v=>{per=v;run()});seg('vf',show);
+run();
+
+const svg=document.getElementById('g');
+const OFF=24,TOFF=31,TOT=44;
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,sm=W<500,l=40,r=sm?70:134,t=18,b=28,max=10000;
+ const x=i=>l+i*(W-l-r)/(TOT-1),y=v=>t+(H-t-b)*(1-v/max);
+ const line=(a,o)=>a.filter(v=>v!=null).map((v,i)=>(i?'L':'M')+x(o+i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ const grid=[0,5000,10000].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v?v/1000+'k':'0'}</text>`).join('');
+ const ticks=sm?[[0,'2023'],[20,'2024'],[32,'2025'],[43,'Dec 26']]:[[0,'May 2023'],[8,'Jan 2024'],[20,'Jan 2025'],[32,'Jan 2026'],[43,'Dec 2026']];
+ const xl=ticks.map(([i,m])=>`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===43?'end':'middle'}" font-size="12" fill="var(--mute)">${m}</text>`).join('');
+ const S=[[FB.slice(),OFF,100,'var(--fb)','Facebook','FB'],[TT.filter(v=>v!=null),TOFF,0,'var(--ink)','TikTok','TT'],[IG.slice(),OFF,200,'var(--ig)','Instagram','IG']];
+ const PI={FB:"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",TT:"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",IG:"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"};svg.innerHTML=grid+xl+S.map(([a,o,s0,c,n,sh])=>`<path d="M${x(0)} ${y(s0)}L${x(o)} ${y(a[0])}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="${x(0)}" cy="${y(s0)}" r="3.5" fill="${c}"/><path d="${line(a,o)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(${W-r+8},${y(a.at(-1))-7}) scale(0.583)"><path d="${PI[sh]}" fill="${c}"/></g><text x="${W-r+26}" y="${y(a.at(-1))+4}" font-size="13" font-weight="500" fill="${c}">${sm?'':n+' '}${fmt(a.at(-1))}</text>`).join('');
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+
+{
+const order=['home','work','about','contact'];
+const alias={results:'work',fundraising:'work',videos:'work',highlights:'work',skills:'about',side:'about'};
+const names={home:'Home',work:'Work',about:'Experience',side:'Personal content',contact:'Contact'};
+const go=()=>{document.documentElement.classList.add('routed');let h=location.hash.slice(1),k=alias[h]||h;if(!order.includes(k))k='home';document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.dataset.p===k));document.querySelectorAll('nav [data-n]').forEach(a=>{if(a.dataset.n===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(alias[h])document.getElementById(h)?.scrollIntoView();else window.scrollTo(0,0);document.title=k==='home'?'Liam Harrand portfolio':names[k]+' \u00b7 Liam Harrand'};
+addEventListener('hashchange',go);go();
+}
+
+{
+const t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t);
+let tm;const show=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a)return;const em=a.getAttribute('href').slice(7);
+ try{navigator.clipboard.writeText(em).then(()=>show('Email copied: '+em),()=>show(em))}catch(_){show(em)}});
+}
+
+{
+const rf=(n,f)=>f==='k'?Math.round(n/1e3)+'k+':f==='m'?(n>=1e6?(n/1e6).toFixed(n>=7.95e6?0:1).replace(/\.0$/,'')+'M+':Math.round(n/1e3)+'k'):'£'+Math.round(n).toLocaleString('en-GB');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const roll=()=>document.querySelectorAll('.roll').forEach(el=>{const to=+el.dataset.to,f=el.dataset.fmt;if(red){el.textContent=rf(to,f);return}const t0=performance.now(),d=1600;const st=t=>{const p=Math.min(1,(t-t0)/d),e=1-(1-p)**3;el.textContent=p<1?rf(to*e,f).replace('+',''):rf(to,f);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+const mbl=document.querySelector('.mbl');const chk=()=>{const k=location.hash.slice(1);if(['work'].includes(k)){roll();if(mbl){mbl.classList.remove('in');void mbl.offsetWidth;mbl.classList.add('in')}}};
+addEventListener('hashchange',chk);chk();
+}
+</script>
+</body>
+</html>
