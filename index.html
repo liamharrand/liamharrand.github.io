@@ -242,14 +242,14 @@ html:not(.routed) .pg[data-p=home]{display:block}
 <div class="seg" id="per" role="group" aria-label="Period"><button id="y-all" data-v="all" aria-pressed="true">All</button><button id="y-25" data-v="2025" aria-pressed="false">2025</button><button id="y-26" data-v="2026" aria-pressed="false">2026</button></div>
 </div>
 <div class="tiles stats" id="stats" aria-live="polite">
-<div class="t"><strong data-k="views">5.35M</strong><span>video views</span></div>
-<div class="t"><strong data-k="inter">415,856</strong><span>likes, comments, shares and saves</span></div>
+<div class="t"><strong data-k="views">5.35M</strong><span>views</span></div>
+<div class="t"><strong data-k="inter">415,856</strong><span>interactions (likes, comments, shares and saves)</span></div>
 <div class="t"><strong data-k="gained">11,316</strong><span>new followers</span></div>
 <div class="t"><strong data-k="fol">19,870</strong><span>followers at end of period</span></div>
 </div>
-<p class="note" id="pnote"></p>
+<p class="note" id="pnote">Reporting periods vary by platform, based on available analytics data. TikTok covers the last 12 months; Facebook and Instagram cover data since May 2025.</p>
 <div class="t chart"><h3>Followers since I started in May 2023</h3>
-<svg id="g" role="img" aria-label="Line chart of followers from May 2023 to December 2026: Facebook from under 100 to 9,824, TikTok from 0 to 7,198, Instagram from about 200 to 2,848"></svg><p class="note" style="margin-top:4px">Dotted lines join my starting point to the first tracked data.</p></div>
+<svg id="g" role="img" aria-label="Line chart of followers from May 2023 to December 2026: Facebook from under 100 to 9,824, TikTok from 0 to 7,198, Instagram from about 200 to 2,848"></svg><p class="note" style="margin-top:4px">Dotted lines show the period before consistent tracking began.</p></div>
 <p class="note">Sources: TikTok analytics and Metricool.</p>
 </div>
 </section>
@@ -447,7 +447,7 @@ const D={
  fb:{all:{views:2023751,inter:144444,gained:6254,fol:9824},2025:{views:148320,inter:33597,gained:334,fol:3904},2026:{views:1875431,inter:110847,gained:5920,fol:9824}},
  ig:{all:{views:1086258,inter:79695,gained:1341,fol:2848},2025:{views:28602,inter:2400,gained:56,fol:1563},2026:{views:1057656,inter:77295,gained:1285,fol:2848}}
 };
-const NOTES={all:'TikTok figures cover a 12-month period. Facebook and Instagram figures start in May 2025.',2025:'2025 covers 28 May to 31 December. TikTok activity for 2025 isn\u2019t included, only its follower count.',2026:'TikTok figures cover a 12-month period.'};
+const NOTES={all:'Reporting periods vary by platform, based on available analytics data. TikTok covers the last 12 months; Facebook and Instagram cover data since May 2025.',2025:'2025 covers 28 May to 31 December. TikTok activity for 2025 isn\u2019t included, only its follower count.',2026:'TikTok figures cover a 12-month period.'};
 const months=['May 25','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec 26'];
 const FB=[3571,3624,3661,3756,3798,3819,3854,3904,3984,6498,7278,7497,7535,7677,7872,8052,8135,8310,9249,9824];
 const IG=[1508,1527,1533,1550,1548,1555,1564,1563,1575,1593,1616,1640,1639,1665,1670,1673,1697,1765,2632,2848];
